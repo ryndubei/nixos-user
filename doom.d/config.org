@@ -151,18 +151,6 @@ function `tab-bar-tab-name-function'."
          :desc "Switch to final tab" "0" #'tab-last)))
 #+end_src
 
-* Treemacs
-
-#+begin_src emacs-lisp
-(with-eval-after-load 'treemacs
-  ;; Expand using a single click in Treemacs instead of a double click
-  (map! :map treemacs-mode-map [mouse-1] #'treemacs-single-click-expand-action)
-  ;; Treemacs is so real for this
-  ;; https://github.com/Alexander-Miller/treemacs/issues/1028
-  (fmakunbound 'treemacs-delete-file))
-#+end_src
-
-
 * Java
 
 #+begin_src emacs-lisp

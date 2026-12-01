@@ -17,7 +17,6 @@
        ophints
        (popup +defaults)
        smooth-scroll
-       treemacs
        (vc-gutter +pretty)
        zen
 
