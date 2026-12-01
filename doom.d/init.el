@@ -30,7 +30,7 @@
        parinfer
 
        :emacs
-       (dired +dirvish)
+       (dired +dirvish +icons)
        electric
        tramp
        undo
