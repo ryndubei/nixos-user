@@ -154,9 +154,12 @@ function `tab-bar-tab-name-function'."
 * Treemacs
 
 #+begin_src emacs-lisp
-;; Expand using a single click in Treemacs instead of a double click
 (with-eval-after-load 'treemacs
-  (map! :map treemacs-mode-map [mouse-1] #'treemacs-single-click-expand-action))
+  ;; Expand using a single click in Treemacs instead of a double click
+  (map! :map treemacs-mode-map [mouse-1] #'treemacs-single-click-expand-action)
+  ;; Treemacs is so real for this
+  ;; https://github.com/Alexander-Miller/treemacs/issues/1028
+  (fmakunbound 'treemacs-delete-file))
 #+end_src
 
 
