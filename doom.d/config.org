@@ -295,15 +295,15 @@ Called via ~M-x emacs-conflict-resolve-conflicts~.
   ;; kill-buffer more safely
   (advice-add 'emacs-conflict--resolve-conflict :override
    (lambda (conflict)
-   (let* ((normal (emacs-conflict--get-normal-filename conflict)))
-     (emacs-conflict--resolve-ediff
-      (list conflict normal)
-      (lambda ()
-         (when (y-or-n-p "Delete conflict file and save the original file? ")
-           (let* ((conflict-buffer (get-file-buffer conflict)))
-             (when conflict-buffer
-               (kill-buffer conflict-buffer))
-             (delete-file conflict t)))))))))
+    (let* ((normal (emacs-conflict--get-normal-filename conflict)))
+      (emacs-conflict--resolve-ediff
+       (list conflict normal)
+       (lambda ()
+          (when (y-or-n-p (concat "Delete conflict file " conflict " ?"))
+            (let* ((conflict-buffer (get-file-buffer conflict)))
+              (when conflict-buffer
+                (kill-buffer conflict-buffer))
+              (delete-file conflict t)))))))))
 #+end_src
 
 * org-mode
