@@ -53,18 +53,13 @@
   programs.fish.enable = true;
   programs.fish.shellAbbrs = {
     cd = "z";
-    cdh = "cd $HOME/projects/HASKELL";
   };
   # Aliases that make sense in all shells
   home.shellAliases = {
     logoutall = "loginctl terminate-user $(whoami)";
     cat = "bat -pp";
-    pull-system = "$SHELL -c 'cd /etc/nixos && sudo git fetch && sudo git pull'";
-    pull-user = "$SHELL -c 'cd ~/.config/home-manager && git fetch && git pull'";
     # produce hie AST and nothing more
     ghc-dump-hie = "ghc -fwrite-ide-info -fno-code -fforce-recomp -ddump-hie";
-    update-user = "pull-user && home-manager switch";
-    update-system = "pull-system && sudo nixos-rebuild switch";
   };
   programs.fish.functions = {
     ghc-view-hie = "ghc-dump-hie $argv | ${pkgs.bat}/bin/bat --language log";
