@@ -3,7 +3,6 @@
 
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-26.11";
-    nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
     nixpkgs-frozen.url = "nixpkgs/nixos-26.11";
 
     home-manager = {
