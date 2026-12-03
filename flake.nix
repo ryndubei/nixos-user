@@ -2,17 +2,17 @@
   description = "Home Manager configuration of vasilysterekhov";
 
   inputs = {
-    nixpkgs.url = "nixpkgs/release-26.11";
+    nixpkgs.url = "nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
-    nixpkgs-frozen.url = "nixpkgs/release-26.11";
+    nixpkgs-frozen.url = "nixpkgs/nixos-26.11";
 
     home-manager = {
-      url = "github:nix-community/home-manager/master";
+      url = "home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     nixvim = {
-      url = "github:nix-community/nixvim/nixos-26.05";
+      url = "github:nix-community/nixvim/nixos-26.11";
     };
 
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
