@@ -312,6 +312,10 @@ Called via ~M-x emacs-conflict-resolve-conflicts~.
 ;; no need to use with-eval-after-load here as it is a directory variable
 (setq org-directory "~/Documents/Notes/org")
 
+(setopt org-agenda-files
+        (mapcar (lambda (p) (concat org-directory "/" p))
+                '("Inbox.org" "roam/" "roam/daily/" "roam/contacts/" "roam/concepts/")))
+
 (defun org--get-has-deadline-scheduled-str ()
   (let* ((deadline (org-entry-get (point) "DEADLINE"))
          (scheduled (org-entry-get (point) "SCHEDULED"))
@@ -376,80 +380,6 @@ Called via ~M-x emacs-conflict-resolve-conflicts~.
 
 (with-eval-after-load 'org-noter
   (setopt org-noter-always-create-frame nil))
-#+end_src
-
-** roam-agenda
-
-Lists org-roam TODOs in org-agenda efficiently using org-roam's database.
-
-Heavily copied from this pair of articles, with some additions like wrapping the
-org-roam save hook in a minor mode:
-
-- [[https://magnus.therning.org/2021-03-14-keeping-todo-items-in-org-roam.html][Keeping todo items in org-roam]]
-- [[https://magnus.therning.org/2021-07-23-keeping-todo-items-in-org-roam-v2.html][Keeping todo items in org-roam v2]]
-
-*** org-agenda part
-
-#+begin_src emacs-lisp
-;; Every task will have this tag as it will be inherited from filetags, so it should be ignored
-(setq org-agenda-hide-tags-regexp "^todo$")
-
-(defun roam-agenda--todo-files ()
-  "Return a list of roam files containing the todo filetag"
-  (org-roam-db-sync)
-  (let ((todo-nodes (seq-filter (lambda (n)
-                                  (seq-contains-p (org-roam-node-tags n) "todo"))
-                                (org-roam-node-list))))
-    (seq-uniq (seq-map #'org-roam-node-file todo-nodes))))
-
-(defun roam-agenda--update-todo-files (&rest _)
-  "Set org-agenda-files to all files in org-roam-directory that contain a 'todo' filetag"
-  (setq org-agenda-files (roam-agenda--todo-files))
-  ;; also add non-roam orgzly inbox
-  (push "Inbox.org" org-agenda-files))
-
-;; Reconstruct org-agenda-files every time an agenda command is dispatched
-(with-eval-after-load 'org
-  (advice-add 'org-agenda :before #'roam-agenda--update-todo-files))
-#+end_src
-
-*** org-roam part
-
-#+begin_src emacs-lisp
-(defun roam-agenda--todo-p ()
-  "Return non-nil if the current buffer has a TODO entry"
-  (org-element-map
-      (org-element-parse-buffer 'headline)
-      'headline
-    (lambda (h)
-      (eq (org-element-property :todo-type h)
-          'todo))
-    nil 'first-match))
-
-(defun roam-agenda--update-todo-tag ()
-  "Update todo tag in the current buffer"
-  (when (and
-         ;; unsure why checking (not (active-minibuffer-window)) is necessary,
-         ;; including this anyway because it's in the article
-         (not (active-minibuffer-window))
-         (org-roam-file-p))
-    ;; add filetags instead of heading tags by moving point to the start of the buffer
-    (org-with-point-at 1
-      (if (roam-agenda--todo-p)
-          (org-roam-tag-add '("todo"))
-        (org-roam-tag-remove '("todo"))))))
-
-(define-minor-mode roam-agenda-mode
-  "Minor mode that automatically adds 'todo' filetags to org-roam files with TODO headings on save"
-  :init-value nil
-  (if roam-agenda-mode
-      (add-hook 'before-save-hook #'roam-agenda--update-todo-tag nil t)
-    (remove-hook 'before-save-hook #'roam-agenda--update-todo-tag t)))
-
-(with-eval-after-load 'org
-  ;; note that this will be toggled together with org-mode, i.e.
-  ;; org-mode <=> roam-agenda-mode
-  (add-hook 'org-mode-hook #'roam-agenda-mode))
 #+end_src
 
 * reverse-im
