@@ -16,7 +16,6 @@
       fira-sans
       foliate
       legcord
-      libreoffice
       mpv
       nerd-fonts.meslo-lg
       nerd-fonts.symbols-only
@@ -34,6 +33,8 @@
       pop-shell
       system-monitor
     ]);
+
+  programs.libreoffice.enable = true;
 
   nixpkgs.config.allowUnfreePredicate =
     pkg:
