@@ -79,4 +79,8 @@
     client.enable = true; # Generate desktop file for client
     startWithUserSession = "graphical";
   };
+
+  home.sessionVariables = {
+    EDITOR = "emacsclient --alternate-editor=${pkgs.neovim}/bin/nvim -c";
+  };
 }
