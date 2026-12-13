@@ -44,36 +44,32 @@
       # latex
       texlab # +lsp
 
-      emacs-lsp-booster # lsp +booster
       haskellPackages.hoogle # haskell
       nixfmt # nix
       wl-clipboard # org-download
+      gnome-screenshot # org-download
       graphviz # org-roam
 
       # arc-mode
       unzip
       zip
 
-      # vterm
-      gnumake
-      cmake
-
       # sh
       shellcheck
       shfmt
 
-      # javascript
+      # web
       deno
       prettier
-
-      # web
       html-tidy
       stylelint
       js-beautify
       vscode-langservers-extracted
+      typescript-language-server
 
       # scala
       metals
+      scalafmt
 
       # java
       jdt-language-server

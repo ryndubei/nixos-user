@@ -50,7 +50,7 @@
        direnv
        (eval +overlay)
        lookup
-       (lsp +eglot +booster)
+       (lsp +eglot)
        (magit +forge)
        pdf
        tree-sitter
