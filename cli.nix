@@ -85,11 +85,13 @@
   };
   # Commands that should only be run in interactive shells
   programs.fish.interactiveShellInit = ''
-    # Use fish when calling 'nix shell' or 'nix develop'
-    ${pkgs.nix-your-shell}/bin/nix-your-shell fish | source
-
     # Show pfetch summary
     # (exclude pkg count)
     PF_INFO="ascii title os host kernel uptime memory" ${pkgs.pfetch-rs}/bin/pfetch
   '';
+  programs.nix-your-shell = {
+    enable = true;
+    enableFishIntegration = true;
+    nix-output-monitor.enable = true;
+  };
 }
