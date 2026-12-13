@@ -4,6 +4,9 @@
 
 {
   home.packages = with pkgs; [
+    (agda.withPackages (p: [
+      p.standard-library
+    ]))
     android-tools
     cabal-install
     compiledb # to generate compile_commands.json for non-clang C projects

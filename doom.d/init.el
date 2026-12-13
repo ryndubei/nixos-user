@@ -59,6 +59,7 @@
        (:if (featurep :system 'macos) macos)  ; improve compatibility with macOS
 
        :lang
+       (agda +local +tree-sitter)
        cc
        emacs-lisp
        (haskell +lsp)
