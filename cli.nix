@@ -11,6 +11,8 @@
     sops
     tree
     unar
+    unzip
+    zip
   ];
 
   programs.ripgrep.enable = true;

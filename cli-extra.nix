@@ -19,7 +19,7 @@
     pandoc
     python3
     sage
-    scala_3
+    scala
     steam-run-free # Fixes most library problems when running outside of Nix
     # https://wiki.nixos.org/wiki/TexLive#Combine_Sets
     (texliveMedium.withPackages (

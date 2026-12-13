@@ -45,14 +45,9 @@
       texlab # +lsp
 
       haskellPackages.hoogle # haskell
-      nixfmt # nix
       wl-clipboard # org-download
       gnome-screenshot # org-download
       graphviz # org-roam
-
-      # arc-mode
-      unzip
-      zip
 
       # sh
       shellcheck
