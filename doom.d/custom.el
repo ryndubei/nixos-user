@@ -5,7 +5,18 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(safe-local-variable-values
-   '((org-latex-classes
+   '((eval setq-local eglot-workspace-configuration
+      `(:nixd
+        (:options
+         (:nixos
+          (:expr
+           ,(concat
+             "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.\""
+             (system-name) "\".options")))
+         :nixpkgs
+         (:expr
+          "import (builtins.getFlake (builtins.toString ./.)).inputs.nixpkgs { }"))))
+     (org-latex-classes
       ("infthesis"
        "\\documentclass{infthesis}\12[NO-DEFAULT-PACKAGES]\12[EXTRA]"
        ("\\chapter{%s}" . "\\chapter*{%s}") ("\\section{%s}" . "\\section*{%s}")
