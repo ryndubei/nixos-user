@@ -221,4 +221,16 @@
         loginHint = "vsterekh@ed.ac.uk";
       };
     };
+  # TODO patch: pizauth tokens are actually too long for secret-tool because it
+  # gives up on reading the rest of the input after 8192 bytes
+  # so this does not actually work at the moment
+  services.pizauth.extraConfig = ''
+    token_event_cmd = "pizauth dump | base64 -w 0 | ${pkgs.libsecret}/bin/secret-tool store --label='pizauth dump' 'xdg:schema' 'org.gnome.keyring.Note' 'command' 'pizauth'";
+  '';
+  systemd.user.services.pizauth-restore = {
+    Unit.Description = "Pizauth restore";
+    Install.WantedBy = [ "default.target" ];
+    Service.Type = "oneshot";
+    Service.ExecStart = "${pkgs.libsecret}/bin/secret-tool lookup 'xdg:schema' 'org.gnome.keyring.Note' 'command' 'pizauth' | base64 -d | pizauth restore";
+  };
 }
