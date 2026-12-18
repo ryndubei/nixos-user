@@ -11,9 +11,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
     domain = "codeberg.org";
     owner = "leana8959";
     repo = "boots";
-    rev = "5f2e0898bd31ce475303d38fac48c45b127b31d5";
-    hash = "sha256-Jbg04xb2MdumInHRnJ2sdoRwpRS7icSx+4ff92O/C9A=";
+    rev = "164d12e87ae5f3b181e8bbad9efe7469546ea5c2";
+    leaveDotGit = true; # The gitignore files are required for the tests to pass.
+    hash = "sha256-F7zMzehu4l3+JDdVnn4BPScpMbkPnom4HtMX6ujIHL4=";
   };
 
-  cargoHash = "sha256-l4M9VFCx7wUI6zRKVdk252Kcaftk+vw9Fo7QAlFCp2s=";
+  cargoHash = "sha256-SS2vS6wAIF6e0LfkDcnygDGlJ0QXkNpPtDTB8Bykol0=";
 })
