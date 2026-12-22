@@ -60,7 +60,7 @@
 
        :lang
        (agda +local +tree-sitter)
-       cc
+       (cc +lsp +tree-sitter)
        emacs-lisp
        (haskell +lsp)
        (javascript +lsp +tree-sitter)
