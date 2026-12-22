@@ -1,5 +1,11 @@
 { config, pkgs, ... }:
 
+let
+  # not an overlay to avoid rebuild
+  libsecret-with-patch = pkgs.libsecret.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ./patches/0001-Fix-restriction-due-to-laziness.patch ];
+  });
+in
 {
   # This value determines the Home Manager release that your configuration is
   # compatible with. This helps avoid breakage when a new Home Manager release
@@ -115,7 +121,7 @@
         # Password found via protonmail-bridge --cli -> info
         # Has to be manually stored using:
         # secret-tool store --label='ProtonMail Bridge local password' 'xdg:schema' 'org.gnome.keyring.Note' 'server' 'protonmail-bridge' 'username' 'vs@dialectics.win'
-        passwordCommand = "${pkgs.libsecret}/bin/secret-tool lookup 'xdg:schema' 'org.gnome.keyring.Note' 'server' 'protonmail-bridge' 'username' 'vs@dialectics.win'";
+        passwordCommand = "${libsecret-with-patch}/bin/secret-tool lookup 'xdg:schema' 'org.gnome.keyring.Note' 'server' 'protonmail-bridge' 'username' 'vs@dialectics.win'";
 
         realName = "Vasily Sterekhov";
 
@@ -221,16 +227,13 @@
         loginHint = "vsterekh@ed.ac.uk";
       };
     };
-  # TODO patch: pizauth tokens are actually too long for secret-tool because it
-  # gives up on reading the rest of the input after 8192 bytes
-  # so this does not actually work at the moment
   services.pizauth.extraConfig = ''
-    token_event_cmd = "pizauth dump | base64 -w 0 | ${pkgs.libsecret}/bin/secret-tool store --label='pizauth dump' 'xdg:schema' 'org.gnome.keyring.Note' 'command' 'pizauth'";
+    token_event_cmd = "pizauth dump | base64 -w 0 | ${libsecret-with-patch}/bin/secret-tool store --label='pizauth dump' 'xdg:schema' 'org.gnome.keyring.Note' 'command' 'pizauth'";
   '';
   systemd.user.services.pizauth-restore = {
     Unit.Description = "Pizauth restore";
     Install.WantedBy = [ "default.target" ];
     Service.Type = "oneshot";
-    Service.ExecStart = "${pkgs.libsecret}/bin/secret-tool lookup 'xdg:schema' 'org.gnome.keyring.Note' 'command' 'pizauth' | base64 -d | pizauth restore";
+    Service.ExecStart = "${libsecret-with-patch}/bin/secret-tool lookup 'xdg:schema' 'org.gnome.keyring.Note' 'command' 'pizauth' | base64 -d | pizauth restore";
   };
 }
