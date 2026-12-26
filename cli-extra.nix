@@ -8,6 +8,7 @@
       p.standard-library
     ]))
     android-tools
+    boots
     cabal-install
     compiledb # to generate compile_commands.json for non-clang C projects
     clang-tools
